@@ -49,7 +49,7 @@ python bolides.py <archived_night_dir> --no-upload -c <dir> # also render mp4s
 
 One-time YouTube auth (on a machine with a browser; writes `~/.config/IMN/youtube.json`): `python youtube.py authorize`
 
-Fleet (stations: IL0001, IL0002, IL0003, IL0008, IL0009; reached by bare lowercase hostname over the VPN; user `pi` unless the stations file says otherwise):
+Fleet (stations: IL0001, IL0002, IL0003, IL0004, IL0008, IL0009; reached by bare lowercase hostname over the VPN; user `pi` unless the stations file says otherwise):
 
 ```
 ./imn --test   [station ...]   # reachability
@@ -60,13 +60,14 @@ Fleet (stations: IL0001, IL0002, IL0003, IL0008, IL0009; reached by bare lowerca
 
 `imn` is the one way to reach the fleet; it needs `sshpass`. `--init`/`--update` push `youtube.json` from the local `~/.config/IMN`, so that file must exist where `imn` runs.
 
-### Fleet status (as of 2026-10-06)
+### Fleet status (as of 2026-12-03)
 
 | Station | IMN | Notes |
 |---|---|---|
 | IL0001 | ? | `pi` and `rpi` with the usual password both fail; real credentials unknown |
 | IL0002 | installed 2026-10-06 | `imn --init` + `youtube.json` from IL0003; no iStream |
 | IL0003 | installed | the original test station; track stacks have run here |
+| IL0004 | installed 2026-12-03 | user `rms`; `imn --init` (`external_script_run` was `false` — `--init` now turns it on); no iStream |
 | IL0008 | ? | resolves on the VPN but port 22 times out |
 | IL0009 | installed 2026-10-06 | `imn --init` + `youtube.json` from IL0003; no iStream |
 

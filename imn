@@ -16,6 +16,7 @@
 #     imn --log    [station ...]   fetch the log of the station's last night
 #     imn --init   [station ...]   git clone the IMN repo alongside RMS, and
 #                                  repoint the station's external_script_path
+#                                  and turn external_script_run on
 #     imn --update [station ...]   git pull the station's IMN checkout
 #
 # --init and --update install requirements-bolides.txt into the station's ~/vRMS
@@ -167,6 +168,20 @@ else
     cp -n "\$config" "\$config.imn-backup"
     sed -i "s|^external_script_path:.*|external_script_path: \$target|" "\$config"
     echo "external_script_path: \$current -> \$target"
+fi
+
+# The path alone does nothing: RMS only calls the external script when
+# external_script_run is true, and stations that never ran one have it false.
+if grep -q "^external_script_run:[[:space:]]*true" "\$config"; then
+    echo "external_script_run already true"
+elif grep -q "^external_script_run:" "\$config"; then
+    cp -n "\$config" "\$config.imn-backup"
+    sed -i "s|^external_script_run:.*|external_script_run: true|" "\$config"
+    echo "external_script_run -> true"
+else
+    cp -n "\$config" "\$config.imn-backup"
+    sed -i "/^external_script_path:/i external_script_run: true" "\$config"
+    echo "external_script_run: added, true"
 fi
 
 # Without this RMS strips every log handler off the external script's process
