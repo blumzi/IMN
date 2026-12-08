@@ -224,8 +224,19 @@ EOF
 # argv, so it does not show up in ps output on this machine.
 run_remote() {
     local ip=$1 station=$2 user=$3 command=$4
+    local encoded
 
-    SSHPASS="${station}" sshpass -e ssh "${SSH_OPTS[@]}" "${user}@${ip}" "${command}"
+    # The command travels base64 encoded and is run from a process substitution,
+    # so what ssh gets is one plain word. On Windows (Git Bash + sshpass-win32)
+    # a raw command is mangled twice: MSYS rewrites a leading "~/" into a
+    # "/c/Users/..." path, and sshpass rebuilds the command line without
+    # quoting, which flattens a multi-line script and strips its quotes. Not
+    # "bash -s" with the script on stdin: stdin belongs to the caller, e.g.
+    # copy_config pipes a file in.
+    encoded=$(printf '%s\n' "${command}" | base64 | tr -d '\n')
+
+    SSHPASS="${station}" sshpass -e ssh "${SSH_OPTS[@]}" "${user}@${ip}" \
+        "bash <(echo ${encoded} | base64 -d)"
 }
 
 
