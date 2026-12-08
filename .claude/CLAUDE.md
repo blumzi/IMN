@@ -60,7 +60,7 @@ Fleet (stations: IL0001, IL0002, IL0003, IL0004, IL0008, IL0009; reached by bare
 
 `imn` is the one way to reach the fleet; it needs `sshpass`. `--init`/`--update` push `youtube.json` from the local `~/.config/IMN`, so that file must exist where `imn` runs.
 
-### Fleet status (as of 2026-12-03)
+### Fleet status (as of 2026-12-08)
 
 | Station | IMN | Notes |
 |---|---|---|
@@ -68,7 +68,7 @@ Fleet (stations: IL0001, IL0002, IL0003, IL0004, IL0008, IL0009; reached by bare
 | IL0002 | installed 2026-10-06 | `imn --init` + `youtube.json` from IL0003; no iStream |
 | IL0003 | installed | the original test station; track stacks have run here |
 | IL0004 | installed 2026-12-03 | user `rms`; `imn --init` (`external_script_run` was `false` — `--init` now turns it on); no iStream |
-| IL0008 | ? | resolves on the VPN but port 22 times out |
+| IL0008 | installed 2026-12-08 | user `pi`; `imn --init` (`external_script_run` was already true); RMS config had no `external_script_log`, now added; no iStream known |
 | IL0009 | installed 2026-10-06 | `imn --init` + `youtube.json` from IL0003; no iStream |
 
 Keep this table current when the fleet changes.
