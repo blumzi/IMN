@@ -32,13 +32,13 @@ enabled = false
 # every FF file in the night and runs inside rmsExternal, which holds the reboot
 # lock that RMS only ever waits on -- an unbounded stack delays the station's
 # reboot and can run into the next capture window.
-timeout = 7200
+timeout = 18000
 
 # Seconds for ALL of a night's stacks together. Showers are taken in order of
 # how many meteors each had, so when the budget runs out it is the quietest
 # shower that is dropped. In December six showers can be active at once and
 # six times the per-shower timeout would run well past dawn.
-total_timeout = 14400
+total_timeout = 25200
 
 # Associations needed on a night before a shower counts as active for this
 # station. Below this, a single marginal association would earn its own video.
