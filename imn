@@ -64,6 +64,13 @@ readonly RMS_CONFIG="${PARENT_DIR}/RMS/.config"
 readonly VENV='${HOME}/vRMS'
 readonly REQUIREMENTS="${CHECKOUT_DIR}/requirements-bolides.txt"
 
+# Under Git Bash the MSYS ssh cannot be driven by sshpass-win32: it never sees
+# the password prompt, so ssh falls back to SSH_ASKPASS and pops a dialog per
+# station. Windows' own OpenSSH works with it.
+SSH_BIN=ssh
+[ -x /c/WINDOWS/System32/OpenSSH/ssh.exe ] && SSH_BIN=/c/WINDOWS/System32/OpenSSH/ssh.exe
+readonly SSH_BIN
+
 readonly SSH_OPTS=(
     -o StrictHostKeyChecking=accept-new
     -o UserKnownHostsFile="${HOME}/.ssh/known_hosts"
@@ -235,7 +242,7 @@ run_remote() {
     # copy_config pipes a file in.
     encoded=$(printf '%s\n' "${command}" | base64 | tr -d '\n')
 
-    SSHPASS="${station}" sshpass -e ssh "${SSH_OPTS[@]}" "${user}@${ip}" \
+    SSHPASS="${station}" sshpass -e "${SSH_BIN}" "${SSH_OPTS[@]}" "${user}@${ip}" \
         "bash <(echo ${encoded} | base64 -d)"
 }
 
