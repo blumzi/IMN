@@ -64,10 +64,10 @@ Fleet (stations: IL0001, IL0002, IL0003, IL0004, IL0008, IL0009; reached by bare
 
 | Station | IMN | Notes |
 |---|---|---|
-| IL0001 | ? | `pi` and `rpi` with the usual password both fail; real credentials unknown |
+| IL0001 | ? | user `rms` (confirmed; `pi` and `rpi` fail); unreachable 2026-12-19 (ssh timeout), IMN state not yet checked |
 | IL0002 | installed 2026-10-06 | `imn --init` + `youtube.json` from IL0003; no iStream |
 | IL0003 | installed | the original test station; track stacks have run here |
-| IL0004 | installed 2026-12-03 | user `rms`; `imn --init` (`external_script_run` was `false` — `--init` now turns it on); no iStream |
+| IL0004 | installed 2026-12-03 | user `rms`; `imn --init` (`external_script_run` was `false` — `--init` now turns it on); no iStream; offline 2026-12-19 |
 | IL0008 | installed 2026-12-08 | user `pi`; `imn --init` (`external_script_run` was already true); RMS config had no `external_script_log`, now added; no iStream known |
 | IL0009 | installed 2026-10-06 | `imn --init` + `youtube.json` from IL0003; no iStream |
 
